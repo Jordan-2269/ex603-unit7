@@ -1,6 +1,7 @@
 # EX603 Unit 7 – Cadence Performance Sprint
 
-**Name:** Jordan Campbell
+**Name:** Jordan Campbell  
+**Teammates:** none (solo)
 
 ## Layout
 | Path | Contents |
