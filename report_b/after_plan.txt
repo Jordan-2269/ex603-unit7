@@ -1,7 +1,7 @@
 Limit  (cost=53682.75..53682.80 rows=20 width=50) (actual time=664.910..664.915 rows=20 loops=1)
   Buffers: shared hit=3251 read=19998
   ->  Sort  (cost=53682.75..53807.78 rows=50012 width=50) (actual time=664.909..664.912 rows=20 loops=1)
-"        Sort Key: (round(((sum(p.play_duration_seconds))::numeric / 60.0), 1)) DESC NULLS LAST, a.account_id"
+        Sort Key: (round(((sum(p.play_duration_seconds))::numeric / 60.0), 1)) DESC NULLS LAST, a.account_id"
         Sort Method: top-N heapsort  Memory: 27kB
         Buffers: shared hit=3251 read=19998
         ->  HashAggregate  (cost=51476.74..52351.95 rows=50012 width=50) (actual time=637.987..657.115 rows=41767 loops=1)
