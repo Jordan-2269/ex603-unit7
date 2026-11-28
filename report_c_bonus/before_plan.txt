@@ -1,0 +1,20 @@
+Limit  (cost=0.58..613.62 rows=50 width=17) (actual time=1.560..335.234 rows=50 loops=1)
+  Buffers: shared hit=5083 read=2283
+  ->  Nested Loop  (cost=0.58..261387.94 rows=21319 width=17) (actual time=1.559..335.191 rows=50 loops=1)
+        Buffers: shared hit=5083 read=2283
+        ->  Index Scan Backward using idx_plays_played_at on plays p  (cost=0.43..260861.63 rows=21319 width=12) (actual time=1.528..334.727 rows=50 loops=1)
+              Filter: (user_id = 1)
+              Rows Removed by Filter: 7233
+              Buffers: shared hit=5043 read=2283
+        ->  Memoize  (cost=0.15..0.17 rows=1 width=13) (actual time=0.006..0.006 rows=1 loops=50)
+              Cache Key: p.track_id
+              Cache Mode: logical
+              Hits: 30  Misses: 20  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+              Buffers: shared hit=40
+              ->  Index Scan using songs_pkey on songs s  (cost=0.14..0.16 rows=1 width=13) (actual time=0.006..0.006 rows=1 loops=20)
+                    Index Cond: (song_id = p.track_id)
+                    Buffers: shared hit=40
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.165 ms
+Execution Time: 336.491 ms
